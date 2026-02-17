@@ -8,7 +8,7 @@ Automatically send one Psalm verse as an audio message each day using:
 
 - Verse selection logic (random or sequential)
 - ElevenLabs for TTS
-- Signal CLI for delivery
+- OpenClaw Signal channel (`openclaw message send`) for delivery
 - Cron for scheduling
 
 ## Project Layout
