@@ -1,0 +1,2 @@
+# Run daily at 8:00 AM local time
+0 8 * * * cd /home/james/.openclaw/workspace-eleventy && /bin/bash scripts/run_daily_psalm.sh >> logs/cron.log 2>&1
