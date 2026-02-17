@@ -5,9 +5,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 try:
-    from dotenv import load_dotenv  # type: ignore
+    from dotenv import load_dotenv as _load_dotenv  # type: ignore
+
+    def load_dotenv(path: str = ".env", override: bool = True) -> None:
+        _load_dotenv(path, override=override)
 except Exception:
-    def load_dotenv(path: str = ".env") -> None:  # minimal fallback
+    def load_dotenv(path: str = ".env", override: bool = True) -> None:  # minimal fallback
         env_path = Path(path)
         if not env_path.exists():
             return
@@ -18,7 +21,8 @@ except Exception:
             key, value = line.split("=", 1)
             key = key.strip()
             value = value.strip().strip('"').strip("'")
-            os.environ.setdefault(key, value)
+            if override or key not in os.environ:
+                os.environ[key] = value
 
 
 @dataclass
@@ -54,7 +58,7 @@ def _parse_list(value: str) -> list[str]:
 
 
 def load_settings() -> Settings:
-    load_dotenv()
+    load_dotenv(override=True)
 
     return Settings(
         verse_mode=os.getenv("VERSE_MODE", "random").strip().lower(),
